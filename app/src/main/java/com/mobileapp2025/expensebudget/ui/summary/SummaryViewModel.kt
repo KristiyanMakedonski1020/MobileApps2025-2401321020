@@ -17,11 +17,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 
 /** Everything the summary screen needs to draw itself. */
-data class SummaryUiState(
-    val month: YearMonth,
-    val totalCents: Long = 0L,
-    val items: List<SummaryItem> = emptyList(),
-)
+data class SummaryUiState(val month: YearMonth, val totalCents: Long = 0L, val items: List<SummaryItem> = emptyList())
 
 /**
  * Holds the selected month (survives rotation through [SavedStateHandle]) and exposes

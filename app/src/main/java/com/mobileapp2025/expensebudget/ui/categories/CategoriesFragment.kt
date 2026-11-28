@@ -35,11 +35,7 @@ class CategoriesFragment : Fragment() {
 
     private var confirmDialog: AlertDialog? = null
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentCategoriesBinding.inflate(inflater, container, false)
         return binding.root
     }

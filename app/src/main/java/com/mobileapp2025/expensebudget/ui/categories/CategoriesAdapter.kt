@@ -15,10 +15,8 @@ import com.mobileapp2025.expensebudget.domain.CurrencyFormatter
 /**
  * Shows the categories. Tapping a row edits it, the trash icon deletes it.
  */
-class CategoriesAdapter(
-    private val onEdit: (CategoryEntity) -> Unit,
-    private val onDelete: (CategoryEntity) -> Unit,
-) : ListAdapter<CategoryEntity, CategoriesAdapter.CategoryViewHolder>(CategoryDiffCallback) {
+class CategoriesAdapter(private val onEdit: (CategoryEntity) -> Unit, private val onDelete: (CategoryEntity) -> Unit) :
+    ListAdapter<CategoryEntity, CategoriesAdapter.CategoryViewHolder>(CategoryDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CategoryViewHolder {
         val binding = ItemCategoryBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -29,9 +27,7 @@ class CategoriesAdapter(
         holder.bind(getItem(position))
     }
 
-    inner class CategoryViewHolder(
-        private val binding: ItemCategoryBinding,
-    ) : RecyclerView.ViewHolder(binding.root) {
+    inner class CategoryViewHolder(private val binding: ItemCategoryBinding) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(category: CategoryEntity) {
             val context = binding.root.context
@@ -54,9 +50,7 @@ class CategoriesAdapter(
 
 private object CategoryDiffCallback : DiffUtil.ItemCallback<CategoryEntity>() {
 
-    override fun areItemsTheSame(oldItem: CategoryEntity, newItem: CategoryEntity) =
-        oldItem.id == newItem.id
+    override fun areItemsTheSame(oldItem: CategoryEntity, newItem: CategoryEntity) = oldItem.id == newItem.id
 
-    override fun areContentsTheSame(oldItem: CategoryEntity, newItem: CategoryEntity) =
-        oldItem == newItem
+    override fun areContentsTheSame(oldItem: CategoryEntity, newItem: CategoryEntity) = oldItem == newItem
 }

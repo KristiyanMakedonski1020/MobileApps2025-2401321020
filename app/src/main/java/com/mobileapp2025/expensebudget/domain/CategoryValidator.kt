@@ -7,10 +7,7 @@ enum class CategoryNameError { EMPTY, TOO_LONG, DUPLICATE }
 sealed interface CategoryValidation {
     data class Valid(val name: String, val budgetCents: Long?) : CategoryValidation
 
-    data class Invalid(
-        val nameError: CategoryNameError?,
-        val budgetError: AmountError?,
-    ) : CategoryValidation
+    data class Invalid(val nameError: CategoryNameError?, val budgetError: AmountError?) : CategoryValidation
 }
 
 /**

@@ -33,11 +33,7 @@ class SummaryFragment : Fragment() {
         ViewModelFactory((requireActivity().application as BudgetApp).container)
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentSummaryBinding.inflate(inflater, container, false)
         return binding.root
     }

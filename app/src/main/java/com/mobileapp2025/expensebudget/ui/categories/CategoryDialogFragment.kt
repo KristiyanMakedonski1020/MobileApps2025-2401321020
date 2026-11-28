@@ -133,14 +133,13 @@ class CategoryDialogFragment : DialogFragment() {
         private const val NO_BUDGET = -1L
 
         /** Pass null for a new category, or the category to edit. */
-        fun newInstance(category: CategoryEntity?): CategoryDialogFragment =
-            CategoryDialogFragment().apply {
-                arguments = Bundle().apply {
-                    putLong(ARG_ID, category?.id ?: CategoriesViewModel.NEW_CATEGORY_ID)
-                    putString(ARG_NAME, category?.name.orEmpty())
-                    putString(ARG_COLOR, category?.colorHex ?: CategoryColors.palette.first().hex)
-                    putLong(ARG_BUDGET, category?.monthlyBudgetCents ?: NO_BUDGET)
-                }
+        fun newInstance(category: CategoryEntity?): CategoryDialogFragment = CategoryDialogFragment().apply {
+            arguments = Bundle().apply {
+                putLong(ARG_ID, category?.id ?: CategoriesViewModel.NEW_CATEGORY_ID)
+                putString(ARG_NAME, category?.name.orEmpty())
+                putString(ARG_COLOR, category?.colorHex ?: CategoryColors.palette.first().hex)
+                putLong(ARG_BUDGET, category?.monthlyBudgetCents ?: NO_BUDGET)
             }
+        }
     }
 }

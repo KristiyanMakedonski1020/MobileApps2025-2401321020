@@ -53,21 +53,16 @@ class ExpensesFragment : Fragment() {
             menuInflater.inflate(R.menu.expenses_toolbar_menu, menu)
         }
 
-        override fun onMenuItemSelected(menuItem: MenuItem): Boolean =
-            when (menuItem.itemId) {
-                R.id.action_share_report -> {
-                    shareReport()
-                    true
-                }
-                else -> false
+        override fun onMenuItemSelected(menuItem: MenuItem): Boolean = when (menuItem.itemId) {
+            R.id.action_share_report -> {
+                shareReport()
+                true
             }
+            else -> false
+        }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentExpensesBinding.inflate(inflater, container, false)
         return binding.root
     }

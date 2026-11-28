@@ -36,7 +36,12 @@ class DateConverterTest {
     fun `start of today is at midnight`() {
         val zone = ZoneId.of("Europe/Sofia")
         val today = DateConverter.startOfToday(zone)
-        assertEquals(today, DateConverter.utcPickerToLocalStartOfDay(
-            DateConverter.localStartOfDayToUtcPicker(today, zone), zone))
+        assertEquals(
+            today,
+            DateConverter.utcPickerToLocalStartOfDay(
+                DateConverter.localStartOfDayToUtcPicker(today, zone),
+                zone,
+            ),
+        )
     }
 }

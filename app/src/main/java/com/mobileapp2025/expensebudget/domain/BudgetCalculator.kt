@@ -10,12 +10,11 @@ object BudgetCalculator {
     private const val PERCENT = 100L
     private const val NEAR_THRESHOLD_PERCENT = 80L
 
-    fun percent(spentCents: Long, budgetCents: Long?): Int? =
-        if (budgetCents == null || budgetCents <= 0) {
-            null
-        } else {
-            (spentCents * PERCENT / budgetCents).toInt()
-        }
+    fun percent(spentCents: Long, budgetCents: Long?): Int? = if (budgetCents == null || budgetCents <= 0) {
+        null
+    } else {
+        (spentCents * PERCENT / budgetCents).toInt()
+    }
 
     fun status(spentCents: Long, budgetCents: Long?): BudgetStatus = when {
         budgetCents == null || budgetCents <= 0 -> BudgetStatus.NO_BUDGET

@@ -4,10 +4,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mobileapp2025.expensebudget.data.local.entity.CategoryEntity
+import com.mobileapp2025.expensebudget.data.local.entity.ExpenseEntity
 import com.mobileapp2025.expensebudget.data.local.model.ExpenseWithCategory
 import com.mobileapp2025.expensebudget.data.repository.CategoryRepository
 import com.mobileapp2025.expensebudget.data.repository.ExpenseRepository
 import com.mobileapp2025.expensebudget.domain.MonthRange
+import com.mobileapp2025.expensebudget.domain.ReportFormatter
+import com.mobileapp2025.expensebudget.domain.ReportLineBuilder
 import java.time.YearMonth
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,10 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
-import com.mobileapp2025.expensebudget.data.local.entity.ExpenseEntity
 import kotlinx.coroutines.launch
-import com.mobileapp2025.expensebudget.domain.ReportFormatter
-import com.mobileapp2025.expensebudget.domain.ReportLineBuilder
 
 /**
  * Everything the expenses screen needs to draw itself.

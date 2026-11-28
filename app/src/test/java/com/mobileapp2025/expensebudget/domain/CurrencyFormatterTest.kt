@@ -12,10 +12,8 @@ class CurrencyFormatterTest {
     fun `formats small amount`() = assertEquals("€0.05", CurrencyFormatter.format(5))
 
     @Test
-    fun `input string has two decimals`() =
-        assertEquals("12.50", CurrencyFormatter.toInputString(1250))
+    fun `input string has two decimals`() = assertEquals("12.50", CurrencyFormatter.toInputString(1250))
 
     @Test
-    fun `input string pads cents`() =
-        assertEquals("0.05", CurrencyFormatter.toInputString(5))
+    fun `input string pads cents`() = assertEquals("0.05", CurrencyFormatter.toInputString(5))
 }

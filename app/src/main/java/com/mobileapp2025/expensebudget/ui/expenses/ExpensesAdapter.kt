@@ -20,9 +20,8 @@ import java.util.Locale
 /**
  * Shows the expenses in a RecyclerView. [DiffUtil] updates only the rows that changed.
  */
-class ExpensesAdapter(
-    private val onExpenseClick: (Long) -> Unit,
-) : ListAdapter<ExpenseWithCategory, ExpensesAdapter.ExpenseViewHolder>(ExpenseDiffCallback) {
+class ExpensesAdapter(private val onExpenseClick: (Long) -> Unit) :
+    ListAdapter<ExpenseWithCategory, ExpensesAdapter.ExpenseViewHolder>(ExpenseDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExpenseViewHolder {
         val binding = ItemExpenseBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -33,9 +32,7 @@ class ExpensesAdapter(
         holder.bind(getItem(position))
     }
 
-    inner class ExpenseViewHolder(
-        private val binding: ItemExpenseBinding,
-    ) : RecyclerView.ViewHolder(binding.root) {
+    inner class ExpenseViewHolder(private val binding: ItemExpenseBinding) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: ExpenseWithCategory) {
             val expense = item.expense
@@ -74,6 +71,5 @@ private object ExpenseDiffCallback : DiffUtil.ItemCallback<ExpenseWithCategory>(
     override fun areItemsTheSame(oldItem: ExpenseWithCategory, newItem: ExpenseWithCategory) =
         oldItem.expense.id == newItem.expense.id
 
-    override fun areContentsTheSame(oldItem: ExpenseWithCategory, newItem: ExpenseWithCategory) =
-        oldItem == newItem
+    override fun areContentsTheSame(oldItem: ExpenseWithCategory, newItem: ExpenseWithCategory) = oldItem == newItem
 }

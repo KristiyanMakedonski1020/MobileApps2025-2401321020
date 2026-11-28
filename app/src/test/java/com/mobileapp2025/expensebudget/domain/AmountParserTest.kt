@@ -9,16 +9,13 @@ class AmountParserTest {
         assertEquals(AmountResult.Invalid(expected), AmountParser.parse(input))
 
     @Test
-    fun `comma decimal is parsed`() =
-        assertEquals(AmountResult.Valid(1250), AmountParser.parse("12,50"))
+    fun `comma decimal is parsed`() = assertEquals(AmountResult.Valid(1250), AmountParser.parse("12,50"))
 
     @Test
-    fun `dot decimal with one digit is parsed`() =
-        assertEquals(AmountResult.Valid(1250), AmountParser.parse("12.5"))
+    fun `dot decimal with one digit is parsed`() = assertEquals(AmountResult.Valid(1250), AmountParser.parse("12.5"))
 
     @Test
-    fun `whole number is parsed`() =
-        assertEquals(AmountResult.Valid(700), AmountParser.parse(" 7 "))
+    fun `whole number is parsed`() = assertEquals(AmountResult.Valid(700), AmountParser.parse(" 7 "))
 
     @Test
     fun `empty input is rejected`() = assertInvalid("", AmountError.EMPTY)

@@ -13,10 +13,7 @@ class CategoryInUseException : Exception("Category is in use")
 /**
  * The only way ViewModels access category data.
  */
-class CategoryRepository(
-    private val categoryDao: CategoryDao,
-    private val expenseDao: ExpenseDao,
-) {
+class CategoryRepository(private val categoryDao: CategoryDao, private val expenseDao: ExpenseDao) {
 
     fun observeAll(): Flow<List<CategoryEntity>> = categoryDao.observeAll()
 

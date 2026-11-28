@@ -21,6 +21,5 @@ object CategoryColors {
     )
 
     /** Index of [hex] in the palette, or 0 if it is not there. */
-    fun indexOf(hex: String): Int =
-        palette.indexOfFirst { it.hex.equals(hex, ignoreCase = true) }.coerceAtLeast(0)
+    fun indexOf(hex: String): Int = palette.indexOfFirst { it.hex.equals(hex, ignoreCase = true) }.coerceAtLeast(0)
 }

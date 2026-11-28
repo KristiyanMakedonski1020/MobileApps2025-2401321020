@@ -34,12 +34,11 @@ class AddEditExpenseViewModelTest {
         categoryDao.categories.value = listOf(TestData.food, TestData.transport)
     }
 
-    private fun createViewModel(expenseId: Long = AddEditExpenseViewModel.NEW_EXPENSE_ID) =
-        AddEditExpenseViewModel(
-            ExpenseRepository(expenseDao),
-            CategoryRepository(categoryDao, expenseDao),
-            SavedStateHandle(mapOf("expenseId" to expenseId)),
-        )
+    private fun createViewModel(expenseId: Long = AddEditExpenseViewModel.NEW_EXPENSE_ID) = AddEditExpenseViewModel(
+        ExpenseRepository(expenseDao),
+        CategoryRepository(categoryDao, expenseDao),
+        SavedStateHandle(mapOf("expenseId" to expenseId)),
+    )
 
     @Test
     fun `invalid amount shows an error and saves nothing`() = runTest {

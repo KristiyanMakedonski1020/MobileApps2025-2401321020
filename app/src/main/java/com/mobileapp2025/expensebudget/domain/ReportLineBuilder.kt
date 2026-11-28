@@ -8,20 +8,19 @@ import com.mobileapp2025.expensebudget.data.local.model.ExpenseWithCategory
  */
 object ReportLineBuilder {
 
-    fun fromExpenses(expenses: List<ExpenseWithCategory>): List<ReportLine> =
-        expenses
-            .groupBy { it.category.id }
-            .values
-            .map { items ->
-                val category = items.first().category
-                ReportLine(
-                    categoryName = category.name,
-                    spentCents = items.sumOf { it.expense.amountCents },
-                    budgetCents = category.monthlyBudgetCents?.takeIf { it > 0 },
-                )
-            }
-            .sortedWith(
-                compareByDescending<ReportLine> { it.spentCents }
-                    .thenBy { it.categoryName.lowercase() },
+    fun fromExpenses(expenses: List<ExpenseWithCategory>): List<ReportLine> = expenses
+        .groupBy { it.category.id }
+        .values
+        .map { items ->
+            val category = items.first().category
+            ReportLine(
+                categoryName = category.name,
+                spentCents = items.sumOf { it.expense.amountCents },
+                budgetCents = category.monthlyBudgetCents?.takeIf { it > 0 },
             )
+        }
+        .sortedWith(
+            compareByDescending<ReportLine> { it.spentCents }
+                .thenBy { it.categoryName.lowercase() },
+        )
 }

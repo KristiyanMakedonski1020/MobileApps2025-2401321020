@@ -29,9 +29,7 @@ class SummaryAdapter : ListAdapter<SummaryItem, SummaryAdapter.SummaryViewHolder
         holder.bind(getItem(position))
     }
 
-    inner class SummaryViewHolder(
-        private val binding: ItemSummaryBinding,
-    ) : RecyclerView.ViewHolder(binding.root) {
+    inner class SummaryViewHolder(private val binding: ItemSummaryBinding) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: SummaryItem) {
             val context = binding.root.context
@@ -81,9 +79,7 @@ class SummaryAdapter : ListAdapter<SummaryItem, SummaryAdapter.SummaryViewHolder
 
 private object SummaryDiffCallback : DiffUtil.ItemCallback<SummaryItem>() {
 
-    override fun areItemsTheSame(oldItem: SummaryItem, newItem: SummaryItem) =
-        oldItem.categoryId == newItem.categoryId
+    override fun areItemsTheSame(oldItem: SummaryItem, newItem: SummaryItem) = oldItem.categoryId == newItem.categoryId
 
-    override fun areContentsTheSame(oldItem: SummaryItem, newItem: SummaryItem) =
-        oldItem == newItem
+    override fun areContentsTheSame(oldItem: SummaryItem, newItem: SummaryItem) = oldItem == newItem
 }

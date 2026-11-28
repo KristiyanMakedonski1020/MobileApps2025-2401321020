@@ -54,11 +54,7 @@ class AddEditExpenseFragment : Fragment() {
     /** True only on the first creation of the screen in edit mode, so rotation keeps typed text. */
     private var needsPrefill = false
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentAddEditExpenseBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -166,11 +162,10 @@ class AddEditExpenseFragment : Fragment() {
             .show()
     }
 
-    private fun formatDate(millis: Long): String =
-        Instant.ofEpochMilli(millis)
-            .atZone(ZoneId.systemDefault())
-            .toLocalDate()
-            .format(DATE_FORMATTER)
+    private fun formatDate(millis: Long): String = Instant.ofEpochMilli(millis)
+        .atZone(ZoneId.systemDefault())
+        .toLocalDate()
+        .format(DATE_FORMATTER)
 
     override fun onDestroyView() {
         deleteDialog?.dismiss()

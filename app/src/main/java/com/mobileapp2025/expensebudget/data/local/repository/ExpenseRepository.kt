@@ -12,11 +12,9 @@ import kotlinx.coroutines.flow.map
  */
 class ExpenseRepository(private val expenseDao: ExpenseDao) {
 
-    fun observeExpenses(from: Long, to: Long): Flow<List<ExpenseWithCategory>> =
-        expenseDao.observeExpenses(from, to)
+    fun observeExpenses(from: Long, to: Long): Flow<List<ExpenseWithCategory>> = expenseDao.observeExpenses(from, to)
 
-    fun observeTotal(from: Long, to: Long): Flow<Long> =
-        expenseDao.observeTotal(from, to).map { it ?: 0L }
+    fun observeTotal(from: Long, to: Long): Flow<Long> = expenseDao.observeTotal(from, to).map { it ?: 0L }
 
     fun observeTotalsByCategory(from: Long, to: Long): Flow<List<CategoryTotal>> =
         expenseDao.observeTotalsByCategory(from, to)

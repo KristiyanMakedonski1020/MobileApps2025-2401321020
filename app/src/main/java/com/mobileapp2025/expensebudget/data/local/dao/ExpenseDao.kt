@@ -27,7 +27,7 @@ interface ExpenseDao {
 
     @Query(
         "SELECT categoryId, SUM(amountCents) AS totalCents FROM expenses " +
-                "WHERE date >= :from AND date < :to GROUP BY categoryId",
+            "WHERE date >= :from AND date < :to GROUP BY categoryId",
     )
     fun observeTotalsByCategory(from: Long, to: Long): Flow<List<CategoryTotal>>
 

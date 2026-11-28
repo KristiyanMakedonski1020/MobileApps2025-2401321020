@@ -12,17 +12,16 @@ class ReportLineBuilderTest {
     private val food = CategoryEntity(id = 1, name = "Food", colorHex = "#4CAF50", monthlyBudgetCents = 10_000)
     private val transport = CategoryEntity(id = 2, name = "Transport", colorHex = "#2196F3")
 
-    private fun expense(id: Long, category: CategoryEntity, cents: Long) =
-        ExpenseWithCategory(
-            expense = ExpenseEntity(
-                id = id,
-                amountCents = cents,
-                categoryId = category.id,
-                date = 0L,
-                createdAt = 0L,
-            ),
-            category = category,
-        )
+    private fun expense(id: Long, category: CategoryEntity, cents: Long) = ExpenseWithCategory(
+        expense = ExpenseEntity(
+            id = id,
+            amountCents = cents,
+            categoryId = category.id,
+            date = 0L,
+            createdAt = 0L,
+        ),
+        category = category,
+    )
 
     @Test
     fun `expenses of the same category are summed`() {

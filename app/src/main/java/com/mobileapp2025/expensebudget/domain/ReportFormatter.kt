@@ -5,11 +5,7 @@ import java.time.format.TextStyle
 import java.util.Locale
 
 /** One category row of the shared report. */
-data class ReportLine(
-    val categoryName: String,
-    val spentCents: Long,
-    val budgetCents: Long?,
-)
+data class ReportLine(val categoryName: String, val spentCents: Long, val budgetCents: Long?)
 
 /**
  * Builds the plain-text monthly report that is shared through the Share Intent.

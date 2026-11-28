@@ -9,34 +9,26 @@ class BudgetCalculatorTest {
     private val budget = 10_000L
 
     @Test
-    fun `no budget gives NO_BUDGET`() =
-        assertEquals(BudgetStatus.NO_BUDGET, BudgetCalculator.status(5_000, null))
+    fun `no budget gives NO_BUDGET`() = assertEquals(BudgetStatus.NO_BUDGET, BudgetCalculator.status(5_000, null))
 
     @Test
-    fun `zero budget gives NO_BUDGET`() =
-        assertEquals(BudgetStatus.NO_BUDGET, BudgetCalculator.status(5_000, 0))
+    fun `zero budget gives NO_BUDGET`() = assertEquals(BudgetStatus.NO_BUDGET, BudgetCalculator.status(5_000, 0))
 
     @Test
-    fun `79 percent is OK`() =
-        assertEquals(BudgetStatus.OK, BudgetCalculator.status(7_999, budget))
+    fun `79 percent is OK`() = assertEquals(BudgetStatus.OK, BudgetCalculator.status(7_999, budget))
 
     @Test
-    fun `exactly 80 percent is NEAR`() =
-        assertEquals(BudgetStatus.NEAR, BudgetCalculator.status(8_000, budget))
+    fun `exactly 80 percent is NEAR`() = assertEquals(BudgetStatus.NEAR, BudgetCalculator.status(8_000, budget))
 
     @Test
-    fun `exactly 100 percent is still NEAR`() =
-        assertEquals(BudgetStatus.NEAR, BudgetCalculator.status(10_000, budget))
+    fun `exactly 100 percent is still NEAR`() = assertEquals(BudgetStatus.NEAR, BudgetCalculator.status(10_000, budget))
 
     @Test
-    fun `over 100 percent is EXCEEDED`() =
-        assertEquals(BudgetStatus.EXCEEDED, BudgetCalculator.status(10_001, budget))
+    fun `over 100 percent is EXCEEDED`() = assertEquals(BudgetStatus.EXCEEDED, BudgetCalculator.status(10_001, budget))
 
     @Test
-    fun `percent is computed`() =
-        assertEquals(50, BudgetCalculator.percent(5_000, budget))
+    fun `percent is computed`() = assertEquals(50, BudgetCalculator.percent(5_000, budget))
 
     @Test
-    fun `percent is null without budget`() =
-        assertNull(BudgetCalculator.percent(5_000, null))
+    fun `percent is null without budget`() = assertNull(BudgetCalculator.percent(5_000, null))
 }

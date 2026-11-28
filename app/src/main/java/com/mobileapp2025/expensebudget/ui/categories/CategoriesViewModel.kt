@@ -24,9 +24,7 @@ sealed interface CategoriesEvent {
 /**
  * Logic of the categories screen: the list, create / update and delete.
  */
-class CategoriesViewModel(
-    private val categoryRepository: CategoryRepository,
-) : ViewModel() {
+class CategoriesViewModel(private val categoryRepository: CategoryRepository) : ViewModel() {
 
     val categories: StateFlow<List<CategoryEntity>> = categoryRepository.observeAll()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
@@ -39,12 +37,7 @@ class CategoriesViewModel(
      * [categoryId] equal to [NEW_CATEGORY_ID] creates a category, any other value updates it.
      * The validation result is returned so the dialog can show the errors.
      */
-    fun save(
-        categoryId: Long,
-        name: String,
-        colorHex: String,
-        budgetText: String,
-    ): CategoryValidation {
+    fun save(categoryId: Long, name: String, colorHex: String, budgetText: String): CategoryValidation {
         val otherNames = categories.value.filter { it.id != categoryId }.map { it.name }
         val result = CategoryValidator.validate(name, budgetText, otherNames)
         if (result is CategoryValidation.Valid) {

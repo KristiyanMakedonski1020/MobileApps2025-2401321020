@@ -1,4 +1,6 @@
 [versions]
+ktlintGradle = "14.2.0"
+detekt = "2.0.0-alpha.6"
 agp = "9.5.1"
 ksp = "2.3.10"
 coreKtx = "1.19.1"
@@ -46,5 +48,7 @@ androidx-test-runner = { group = "androidx.test", name = "runner", version.ref =
 leakcanary-android = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakcanary" }
 
 [plugins]
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

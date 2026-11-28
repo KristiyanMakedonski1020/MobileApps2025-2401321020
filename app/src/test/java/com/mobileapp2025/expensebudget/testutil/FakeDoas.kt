@@ -20,8 +20,7 @@ class FakeCategoryDao : CategoryDao {
     override fun observeAll(): Flow<List<CategoryEntity>> =
         categories.map { list -> list.sortedBy { it.name.lowercase() } }
 
-    override suspend fun getById(id: Long): CategoryEntity? =
-        categories.value.firstOrNull { it.id == id }
+    override suspend fun getById(id: Long): CategoryEntity? = categories.value.firstOrNull { it.id == id }
 
     override suspend fun insert(category: CategoryEntity): Long {
         val id = if (category.id == 0L) (categories.value.maxOfOrNull { it.id } ?: 0L) + 1 else category.id
@@ -43,8 +42,7 @@ class FakeExpenseDao(private val categoryDao: FakeCategoryDao) : ExpenseDao {
 
     val expenses = MutableStateFlow<List<ExpenseEntity>>(emptyList())
 
-    private fun inRange(expense: ExpenseEntity, from: Long, to: Long) =
-        expense.date >= from && expense.date < to
+    private fun inRange(expense: ExpenseEntity, from: Long, to: Long) = expense.date >= from && expense.date < to
 
     override fun observeExpenses(from: Long, to: Long): Flow<List<ExpenseWithCategory>> =
         combine(expenses, categoryDao.categories) { list, categories ->
@@ -58,25 +56,21 @@ class FakeExpenseDao(private val categoryDao: FakeCategoryDao) : ExpenseDao {
                 }
         }
 
-    override fun observeTotal(from: Long, to: Long): Flow<Long?> =
-        expenses.map { list ->
-            list.filter { inRange(it, from, to) }
-                .takeIf { it.isNotEmpty() }
-                ?.sumOf { it.amountCents }
-        }
+    override fun observeTotal(from: Long, to: Long): Flow<Long?> = expenses.map { list ->
+        list.filter { inRange(it, from, to) }
+            .takeIf { it.isNotEmpty() }
+            ?.sumOf { it.amountCents }
+    }
 
-    override fun observeTotalsByCategory(from: Long, to: Long): Flow<List<CategoryTotal>> =
-        expenses.map { list ->
-            list.filter { inRange(it, from, to) }
-                .groupBy { it.categoryId }
-                .map { (categoryId, items) -> CategoryTotal(categoryId, items.sumOf { it.amountCents }) }
-        }
+    override fun observeTotalsByCategory(from: Long, to: Long): Flow<List<CategoryTotal>> = expenses.map { list ->
+        list.filter { inRange(it, from, to) }
+            .groupBy { it.categoryId }
+            .map { (categoryId, items) -> CategoryTotal(categoryId, items.sumOf { it.amountCents }) }
+    }
 
-    override suspend fun getById(id: Long): ExpenseEntity? =
-        expenses.value.firstOrNull { it.id == id }
+    override suspend fun getById(id: Long): ExpenseEntity? = expenses.value.firstOrNull { it.id == id }
 
-    override suspend fun countByCategory(categoryId: Long): Int =
-        expenses.value.count { it.categoryId == categoryId }
+    override suspend fun countByCategory(categoryId: Long): Int = expenses.value.count { it.categoryId == categoryId }
 
     override suspend fun insert(expense: ExpenseEntity): Long {
         val id = if (expense.id == 0L) (expenses.value.maxOfOrNull { it.id } ?: 0L) + 1 else expense.id
